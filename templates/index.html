@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title> List Of Responsibilities</title>
+{% endblock %}
+
+
+{% block body %}
+<div class = "content">
+    <h1>Uncomplated Tasks</h1>
+
+    {% if tasks | length < 1 %}
+    <h3>There are no tasks... Create one here! </h3>
+    {% else %}
+
+    <table>
+        <tr>
+            <th>Task</th>
+            <th>Added</th>
+            <th>Actions</th>
+        </tr>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ task.content }}</td>
+            <td>{{ task.created.strftime("%Y-%m-%d") }}</td>
+            <td>
+                <a href="/delete/{{task.id}}">Delete</a>
+                </br>
+                <a href="/edit/{{task.id}}">Edit</a>
+                </br>
+                <a href="/complated/{{task.id}}">Complated</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+    <form action="/" method="POST">
+        <input type="text" name="content" id="content">
+        <input type="submit" name="Add Task" id="btn_add">
+    </form>
+</div>
+
+<div class="ComplatedTasks" >
+    <h1>Complated Tasks</h1>
+
+    {% if complated_tasks | length < 1 %}
+    <h3>There are no complated tasks yet </h3>
+    {% else %}
+
+    <table>
+        <tr>
+            <th>Task</th>
+            <th>Added</th>
+            <th>Finish Date</th>
+            <th>Action</th>
+            <th>Note</th>
+        </tr>
+        {% for task in complated_tasks %}
+        <tr class="done">
+            <td>{{ task.content }}</td>
+            <td>{{ task.created.strftime("%Y-%m-%d") }}</td>
+            <td>
+                {% if task.complated_at %}
+                    {{task.complated_at.strftime("%Y-%m-%d")}}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            <td>
+                <a href="/addNote/{{task.id}}">Add Note</a>
+                </br>
+                <a href="/delete/{{task.id}}">Delete</a>
+            </td>
+            <td>
+                {{ task.note or '-' }}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</div>
+{% endblock %}
